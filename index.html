@@ -1,4 +1,47 @@
-<body>
-    <h1>Welcome to My Workouts</h1>
-    <p>This is a simple workout tracker.</p>    
-</body>
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Workouts v2.5.2 — Minimal, Ad-Free Fitness, Body Atlas &amp; Running Tracker</title>
+    <meta
+      name="description"
+      content="Minimal, Ad-Free Fitness, Strength, Body Atlas &amp; Running Tracker for Android — Local-First with live rest timer notifications, multi-style GPS run maps, and optional Health Connect &amp; Drive sync."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="My Workouts v2.5.2 — Ad-Free Fitness &amp; Running Tracker for Android" />
+    <meta
+      property="og:description"
+      content="Zero ads, zero subscriptions, no forced sign-up. Built in Flutter &amp; Kotlin for lifters and runners."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/banner.webp" />
+    <link rel="icon" type="image/png" href="images/app_icon_dark.png" />
+    <link
+      rel="preload"
+      href="fonts/PermanentMarker-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: 'WorkoutMarker';
+        src: url('fonts/PermanentMarker-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
