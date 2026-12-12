@@ -29,9 +29,9 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
   return (
     <section
       id="download"
-      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[1120px] space-y-20">
+      <div className="mx-auto max-w-[1640px] space-y-20">
         {/* Quiet 3-Column Typographic Privacy Promise */}
         <div
           data-reveal

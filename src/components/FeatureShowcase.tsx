@@ -176,9 +176,9 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
   return (
     <section
       id="product"
-      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[1120px]">
+      <div className="mx-auto max-w-[1640px]">
         <div data-reveal className="max-w-[580px] mb-12 sm:mb-16">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
             System Instruments
@@ -194,7 +194,10 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
         {/* Minimal 5/7 Architectural Index + Single Focused Instrument Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Clean Hairline Index List (zero box clutter) */}
-          <div className="lg:col-span-5 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+          <div
+            data-reveal
+            className="lg:col-span-5 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]"
+          >
             {MODULES.map((mod) => {
               const active = activeModule === mod.id;
               return (
@@ -238,7 +241,10 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
           </div>
 
           {/* Right: Single Calm Focused Stage */}
-          <div className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[28px] p-6 sm:p-8 min-h-[440px] flex flex-col justify-between">
+          <div
+            data-reveal
+            className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[28px] p-6 sm:p-8 min-h-[440px] flex flex-col justify-between"
+          >
             {activeModule === 'rest' && (
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink-muted)]">

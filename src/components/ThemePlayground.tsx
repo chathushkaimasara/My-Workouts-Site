@@ -60,9 +60,9 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
   return (
     <section
       id="customize"
-      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[1120px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="mx-auto max-w-[1640px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Calm Minimal Controls */}
         <div className="lg:col-span-7 space-y-8">
           <div data-reveal>
@@ -243,7 +243,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
         </div>
 
         {/* Right: Single Calm Hardware Preview Card over Geometric Wallpaper Layer */}
-        <div className="lg:col-span-5">
+        <div data-reveal className="lg:col-span-5">
           <div
             className="gradient-border-panel shadow-beautiful-lg relative rounded-[28px] p-6 sm:p-8 min-h-[360px] flex flex-col justify-center overflow-hidden transition-colors duration-300"
             style={{

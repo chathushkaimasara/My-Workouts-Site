@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AppScreensSection } from './components/AppScreensSection';
 import { DownloadSection } from './components/DownloadSection';
 import { FeatureShowcase } from './components/FeatureShowcase';
 import { FloatingNavbar } from './components/FloatingNavbar';
@@ -11,6 +12,7 @@ import { useSiteMotion } from './engine/motionEngine';
 export const App: React.FC = () => {
   const [frostedEnabled, setFrostedEnabled] = useState(true);
   const [blurIntensity, setBlurIntensity] = useState(14);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const appRootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -42,7 +44,12 @@ export const App: React.FC = () => {
 
       <div className="container-lines">
         <main id="main-content" tabIndex={-1}>
-          <HeroSection />
+          <HeroSection onOpenScreenshot={(idx) => setLightboxIdx(idx)} />
+          <AppScreensSection
+            activeLightboxIdx={lightboxIdx}
+            onOpenLightbox={setLightboxIdx}
+            onCloseLightbox={() => setLightboxIdx(null)}
+          />
           <FeatureShowcase isDark={true} />
           <ThemePlayground
             frostedEnabled={frostedEnabled}

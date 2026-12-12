@@ -134,10 +134,10 @@ export function useSiteMotion(
       const introItems = gsap.utils.toArray<HTMLElement>('[data-intro]');
       if (introItems.length > 0) {
         gsap.from(introItems, {
-          y: 16,
+          y: 22,
           opacity: 0,
-          duration: 0.52,
-          stagger: 0.05,
+          duration: 0.65,
+          stagger: 0.07,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         });
@@ -145,24 +145,51 @@ export function useSiteMotion(
 
       const revealBlocks = gsap.utils.toArray<HTMLElement>('[data-reveal]');
       if (revealBlocks.length > 0) {
+        const revealBatch = (batch: Element[]) => {
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        };
+
+        gsap.set(revealBlocks, { y: 32, opacity: 0.08 });
         ScrollTrigger.batch(revealBlocks, {
-          start: 'top 95%',
+          start: 'top 94%',
           once: true,
-          onEnter: (batch) => {
-            gsap.fromTo(
-              batch,
-              { y: 16 },
-              {
-                y: 0,
-                duration: 0.5,
-                stagger: 0.05,
-                ease: 'power3.out',
-                clearProps: 'transform',
-              }
-            );
-          },
+          onEnter: revealBatch,
+          onLeave: revealBatch,
+          onEnterBack: revealBatch,
         });
       }
+
+      // Smooth GPU-only scroll parallax layers on desktop (mm cleans up automatically)
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        const parallaxNodes = gsap.utils.toArray<HTMLElement>('[data-scroll-y]');
+        parallaxNodes.forEach((el) => {
+          const distance = parseFloat(el.dataset.scrollY || '0');
+          if (!distance) return;
+          gsap.fromTo(
+            el,
+            { y: -distance * 0.35 },
+            {
+              y: distance * 0.65,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el.closest('section') ?? el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.55,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+      });
     }, root);
 
     return () => {

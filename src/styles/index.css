@@ -17,8 +17,8 @@
     --status-red: #fca5a5;
     --status-blue: #93c5fd;
     --glass-blur: 14px;
-    --container-max: 1168px;
-    --container-pad: 12px;
+    --container-max: 1688px;
+    --container-pad: clamp(14px, 2vw, 24px);
     --corner-size: 5px;
   }
 

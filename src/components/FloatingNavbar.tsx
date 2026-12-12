@@ -7,6 +7,7 @@ interface FloatingNavbarProps {
 }
 
 const NAV_LINKS = [
+  { href: '#screens', label: 'Screens' },
   { href: '#product', label: 'Product' },
   { href: '#customize', label: 'Customize' },
   { href: '#download', label: 'Download' },
@@ -73,8 +74,8 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({ progressBarRef }
         />
       </div>
 
-      <div className="relative z-10 px-4 sm:px-6 py-3.5 sm:py-4">
-        <div className="mx-auto max-w-[1120px]">
+      <div className="relative z-10 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4">
+        <div className="mx-auto max-w-[1640px]">
           <nav
             aria-label="Primary navigation"
             className="flex items-center justify-between gap-6"
