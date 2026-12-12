@@ -8,8 +8,6 @@ import {
 } from '../data/appData';
 
 interface ThemePlaygroundProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
   frostedEnabled: boolean;
   onToggleFrosted: () => void;
   blurIntensity: number;
@@ -17,13 +15,12 @@ interface ThemePlaygroundProps {
 }
 
 export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
-  isDark,
-  onToggleTheme,
   frostedEnabled,
   onToggleFrosted,
   blurIntensity,
   onChangeBlurIntensity,
 }) => {
+  const [previewDark, setPreviewDark] = useState<boolean>(true);
   const [selectedPresetId, setSelectedPresetId] = useState<string>('default_black');
   const [materialYou, setMaterialYou] = useState<boolean>(false);
   const [indicatorId, setIndicatorId] = useState<string>('classic_green');
@@ -37,18 +34,18 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
     APP_ICON_VARIANTS.find((i) => i.id === selectedIconId) ?? APP_ICON_VARIANTS[0];
 
   const previewAccent = materialYou
-    ? isDark
+    ? previewDark
       ? '#D0BCFF'
       : '#6750A4'
-    : isDark
+    : previewDark
       ? activePreset.accentDark
       : activePreset.accentLight;
 
   const previewSurface = materialYou
-    ? isDark
+    ? previewDark
       ? '#1E1A26'
       : '#F3EDF7'
-    : isDark
+    : previewDark
       ? activePreset.surfaceTintDark
       : activePreset.surfaceTintLight;
 
@@ -56,19 +53,22 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
     activeIndicator.hex ?? (activePreset.isMidnight && !materialYou ? '#22C55E' : previewAccent);
 
   const previewGlassAlpha = Math.max(
-    0.45,
-    Math.min(0.88, (isDark ? 0.68 : 0.78) - ((blurIntensity - 2.5) / 11.5) * 0.14)
+    0.55,
+    Math.min(0.90, (previewDark ? 0.70 : 0.86) - ((blurIntensity - 2.5) / 11.5) * 0.12)
   );
 
   return (
     <section
       id="customize"
-      className="py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
     >
       <div className="mx-auto max-w-[1120px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Calm Minimal Controls */}
         <div className="lg:col-span-7 space-y-8">
           <div data-reveal>
+            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+              Surface &amp; Material Engine
+            </div>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--ink)]">
               Make It Yours
             </h2>
@@ -117,9 +117,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                     title={preset.name}
                     className={`spring-press w-8 h-8 rounded-full border-2 cursor-pointer ${
                       selected
-                        ? isDark
-                          ? 'border-white scale-110'
-                          : 'border-[#09090B] scale-110'
+                        ? 'border-white scale-110'
                         : 'border-white/20 opacity-80 hover:opacity-100'
                     }`}
                     style={{ background: gradient }}
@@ -148,9 +146,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                       title={opt.name}
                       className={`w-6 h-6 rounded-full border-2 cursor-pointer transition-transform ${
                         active
-                          ? isDark
-                            ? 'border-white scale-115'
-                            : 'border-[#09090B] scale-115'
+                          ? 'border-white scale-115'
                           : 'border-transparent opacity-80 hover:opacity-100'
                       }`}
                       style={{ backgroundColor: dotHex }}
@@ -176,9 +172,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                       title={icon.subtitle}
                       className={`spring-press rounded-2xl p-1 border-2 cursor-pointer ${
                         active
-                          ? isDark
-                            ? 'border-[#E8F54F]'
-                            : 'border-[#09090B]'
+                          ? 'border-[#E8F54F]'
                           : 'border-transparent opacity-65 hover:opacity-100'
                       }`}
                     >
@@ -202,13 +196,11 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={onToggleTheme}
-                className={`spring-press inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border cursor-pointer ${
-                  isDark ? 'border-white/16 text-white' : 'border-black/16 text-[#09090B]'
-                }`}
+                onClick={() => setPreviewDark((d) => !d)}
+                className="spring-press inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border border-white/16 text-white cursor-pointer hover:bg-white/6"
               >
-                {isDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-                <span>{isDark ? 'Premium Midnight' : 'Crisp Light'}</span>
+                {previewDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+                <span>{previewDark ? 'App Card: Midnight' : 'App Card: Light'}</span>
               </button>
 
               <button
@@ -217,9 +209,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                 aria-pressed={frostedEnabled}
                 className={`spring-press inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold border cursor-pointer ${
                   frostedEnabled
-                    ? isDark
-                      ? 'bg-[#E8F54F] text-[#09090B] border-[#E8F54F]'
-                      : 'bg-[#09090B] text-white border-[#09090B]'
+                    ? 'bg-[#E8F54F] text-[#09090B] border-[#E8F54F]'
                     : 'border-[var(--border-hairline)] text-[var(--ink-muted)]'
                 }`}
               >
@@ -245,7 +235,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                 aria-label="Frosted glass blur intensity"
                 className="glass-slider w-full cursor-pointer"
                 style={{
-                  background: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(9,9,11,0.14)',
+                  background: 'rgba(255,255,255,0.16)',
                 }}
               />
             </div>
@@ -255,10 +245,9 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
         {/* Right: Single Calm Hardware Preview Card over Geometric Wallpaper Layer */}
         <div className="lg:col-span-5">
           <div
-            className="relative rounded-[28px] p-6 sm:p-8 min-h-[360px] flex flex-col justify-center overflow-hidden border transition-colors duration-300"
+            className="gradient-border-panel shadow-beautiful-lg relative rounded-[28px] p-6 sm:p-8 min-h-[360px] flex flex-col justify-center overflow-hidden transition-colors duration-300"
             style={{
-              backgroundColor: isDark ? '#09090B' : '#E5E5EC',
-              borderColor: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(9,9,11,0.12)',
+              backgroundColor: '#09090B',
             }}
           >
             {/* Underlying geometric shapes so toggling Frosted Glass & Blur Slider visibly refracts */}
@@ -284,22 +273,22 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
               <div
                 className="absolute top-1/2 left-1/3 w-36 h-12 -rotate-12 rounded-full opacity-22"
                 style={{
-                  background: isDark ? 'rgba(255,255,255,0.22)' : 'rgba(9,9,11,0.18)',
+                  background: 'rgba(255,255,255,0.22)',
                 }}
               />
             </div>
 
             <div
-              className="relative z-10 rounded-[22px] p-5 border space-y-5 transition-all duration-200"
+              className="shadow-beautiful-md relative z-10 rounded-[22px] p-5 border space-y-5 transition-all duration-200"
               style={{
                 backgroundColor: frostedEnabled
-                  ? isDark
+                  ? previewDark
                     ? `rgba(18, 18, 22, ${previewGlassAlpha})`
                     : `rgba(255, 255, 255, ${previewGlassAlpha})`
                   : previewSurface,
                 backdropFilter: frostedEnabled ? `blur(${blurIntensity}px) saturate(165%)` : 'none',
                 WebkitBackdropFilter: frostedEnabled ? `blur(${blurIntensity}px) saturate(165%)` : 'none',
-                borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(9,9,11,0.12)',
+                borderColor: previewDark ? 'rgba(255,255,255,0.16)' : 'rgba(9,9,11,0.14)',
               }}
             >
               <div className="flex items-center justify-between">
@@ -312,8 +301,16 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                     className="w-10 h-10 rounded-xl shadow-sm"
                   />
                   <div>
-                    <div className="font-marker text-base text-[var(--ink)]">MY WORKOUTS</div>
-                    <div className="text-xs text-[var(--ink-muted)]">
+                    <div
+                      className="font-marker text-base"
+                      style={{ color: previewDark ? '#F7F7F8' : '#09090B' }}
+                    >
+                      MY WORKOUTS
+                    </div>
+                    <div
+                      className="text-xs"
+                      style={{ color: previewDark ? '#D4D4D8' : '#3F3F46' }}
+                    >
                       {materialYou ? 'Material You' : activePreset.name}
                     </div>
                   </div>
@@ -333,14 +330,21 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[var(--ink)]">Upper Strength · Push</span>
+                  <span
+                    className="font-semibold"
+                    style={{ color: previewDark ? '#F7F7F8' : '#09090B' }}
+                  >
+                    Upper Strength · Push
+                  </span>
                   <span className="font-bold tabular-nums" style={{ color: previewAccent }}>
                     3 / 4 sets
                   </span>
                 </div>
                 <div
                   className="h-1.5 w-full rounded-full overflow-hidden"
-                  style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.1)' }}
+                  style={{
+                    backgroundColor: previewDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.12)',
+                  }}
                 >
                   <div
                     className="h-full rounded-full transition-all duration-300"
@@ -355,16 +359,25 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 text-xs text-[var(--ink-secondary)]">
+              <div
+                className="flex items-center justify-between pt-2 text-xs"
+                style={{ color: previewDark ? '#D4D4D8' : '#27272A' }}
+              >
                 <span>
-                  Rest <strong className="tabular-nums text-[var(--ink)]">01:00</strong>
+                  Rest{' '}
+                  <strong
+                    className="tabular-nums"
+                    style={{ color: previewDark ? '#F7F7F8' : '#09090B' }}
+                  >
+                    01:00
+                  </strong>
                 </span>
                 <span
                   className="rounded-full px-3.5 py-1.5 font-bold"
                   style={{
                     backgroundColor: previewAccent,
                     color:
-                      isDark
+                      previewDark
                         ? activePreset.isMidnight && !materialYou
                           ? '#09090B'
                           : '#050507'

@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { LINKS } from '../data/appData';
 
 interface FloatingNavbarProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-  frostedEnabled: boolean;
   progressBarRef: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -14,104 +12,120 @@ const NAV_LINKS = [
   { href: '#download', label: 'Download' },
 ];
 
-export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
-  isDark,
-  onToggleTheme,
-  frostedEnabled,
-  progressBarRef,
-}) => {
+export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({ progressBarRef }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Passive rAF scroll spy aligned to the reading line + scrolled header bar state
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      const isScrolled = window.scrollY > 36;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+
+      const readingLine = window.innerHeight * 0.36;
+      let current: string | null = null;
+
+      for (const item of NAV_LINKS) {
+        const el = document.querySelector<HTMLElement>(item.href);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= readingLine) {
+          current = item.href;
+        }
+      }
+
+      setActiveHref((prev) => (prev === current ? prev : current));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
-      {/* Solid top gradient scrim preventing scrolled lines from peeking above/behind pill */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[76px] pointer-events-none"
-        style={{
-          background: isDark
-            ? 'linear-gradient(to bottom, #050506 0%, #050506 32%, rgba(5,5,6,0.72) 74%, rgba(5,5,6,0) 100%)'
-            : 'linear-gradient(to bottom, #F2F2F7 0%, #F2F2F7 32%, rgba(242,242,247,0.74) 74%, rgba(242,242,247,0) 100%)',
-        }}
-      />
-
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? 'bg-[#050506]/86 backdrop-blur-xl border-b border-white/[0.08]'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
       <div className="relative z-10 w-full h-[2px] overflow-hidden">
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left"
-          style={{
-            transform: 'scaleX(0)',
-            backgroundColor: isDark ? '#E8F54F' : '#09090B',
-          }}
+          className="h-full w-full origin-left bg-[#E8F54F]"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
-      <div className="relative z-10 px-4 sm:px-6 pt-3">
-        <div className="mx-auto max-w-[1040px] pointer-events-auto">
+      <div className="relative z-10 px-4 sm:px-6 py-3.5 sm:py-4">
+        <div className="mx-auto max-w-[1120px]">
           <nav
             aria-label="Primary navigation"
-            className={`flex items-center justify-between gap-4 rounded-full px-3.5 py-2 border transition-colors duration-200 ${
-              frostedEnabled ? 'frosted-enabled frosted-surface-nav' : 'solid-surface-nav'
-            } ${
-              isDark
-                ? 'shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
-                : 'shadow-[0_8px_24px_rgba(9,9,11,0.06)]'
-            }`}
+            className="flex items-center justify-between gap-6"
           >
             <a
               href="#top"
-              className="flex items-center gap-2.5 pl-0.5 pr-2 py-0.5 rounded-full spring-press shrink-0"
+              className="spring-press inline-flex items-center gap-2.5 py-1 shrink-0"
             >
               <img
-                src={isDark ? 'images/thumbs/app_icon_dark.png' : 'images/thumbs/app_icon_light.png'}
+                src="images/thumbs/app_icon_dark.png"
                 alt=""
                 aria-hidden="true"
-                width={28}
-                height={28}
-                className="w-7 h-7 rounded-[8px] object-cover"
+                width={26}
+                height={26}
+                className="w-[26px] h-[26px] rounded-[6px] object-cover border border-white/12"
               />
-              <span className="font-display font-bold tracking-tight text-sm text-[var(--ink)]">
-                My Workouts
+              <span className="font-condensed font-extrabold uppercase tracking-[0.04em] text-[20px] leading-none text-[#F7F7F8]">
+                MY WORKOUTS
               </span>
             </a>
 
-            <div className="hidden md:flex items-center gap-6">
-              {NAV_LINKS.map((link) => (
+            <div className="flex items-center gap-6 sm:gap-8">
+              <div className="hidden md:flex items-center gap-7">
+                {NAV_LINKS.map((link) => {
+                  const isCurrent = activeHref === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isCurrent ? 'location' : undefined}
+                      className={`text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-150 py-1.5 ${
+                        isCurrent ? 'text-white' : 'text-white/55 hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
                 <a
-                  key={link.href}
-                  href={link.href}
-                  className={`text-[13px] font-medium transition-colors duration-150 py-1 ${
-                    isDark
-                      ? 'text-[var(--ink-muted)] hover:text-white'
-                      : 'text-[var(--ink-muted)] hover:text-[#09090B]'
-                  }`}
+                  href={LINKS.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55 hover:text-white transition-colors duration-150 py-1.5"
                 >
-                  {link.label}
+                  GitHub
                 </a>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={isDark ? 'Switch to Crisp Light theme' : 'Switch to Premium Midnight theme'}
-                className={`spring-press flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer ${
-                  isDark
-                    ? 'bg-transparent text-white border-white/14 hover:bg-white/8'
-                    : 'bg-transparent text-[#09090B] border-black/14 hover:bg-black/6'
-                }`}
-              >
-                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
+              </div>
 
               <a
                 href="#download"
-                className={`spring-press inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-bold ${
-                  isDark
-                    ? 'bg-[#E8F54F] text-[#09090B] hover:bg-[#f2fb7a]'
-                    : 'bg-[#09090B] text-white hover:bg-[#27272A]'
-                }`}
+                className="spring-press shadow-beautiful-sm inline-flex items-center gap-1.5 rounded-[6px] px-4 sm:px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F]"
               >
                 <span>Get APK</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -122,11 +136,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation menu"
-                className={`md:hidden spring-press flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer ${
-                  isDark
-                    ? 'bg-transparent text-white border-white/14'
-                    : 'bg-transparent text-[#09090B] border-black/14'
-                }`}
+                className="md:hidden spring-press flex items-center justify-center w-9 h-9 rounded-[6px] border border-white/14 bg-[#0E0E11] text-white cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
@@ -134,24 +144,33 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
           </nav>
 
           {mobileMenuOpen && (
-            <div
-              className={`md:hidden mt-2 rounded-2xl p-2.5 border ${
-                frostedEnabled ? 'frosted-enabled frosted-surface-nav' : 'solid-surface-nav'
-              }`}
-            >
+            <div className="md:hidden mt-3 gradient-border-panel shadow-beautiful-md rounded-xl p-2 bg-[#0E0E11]/95 backdrop-blur-md">
               <div className="flex flex-col">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                      isDark ? 'text-white/90 hover:bg-white/8' : 'text-black/90 hover:bg-black/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isCurrent = activeHref === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isCurrent ? 'location' : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] ${
+                        isCurrent ? 'bg-white/10 text-white' : 'text-white/75 hover:bg-white/6 hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
+                <a
+                  href={LINKS.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3.5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] text-white/75 hover:bg-white/6 hover:text-white"
+                >
+                  GitHub
+                </a>
               </div>
             </div>
           )}

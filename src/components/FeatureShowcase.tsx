@@ -176,10 +176,13 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
   return (
     <section
       id="product"
-      className="py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
     >
       <div className="mx-auto max-w-[1120px]">
         <div data-reveal className="max-w-[580px] mb-12 sm:mb-16">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+            System Instruments
+          </div>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[var(--ink)]">
             Five Focused Instruments. One Offline App.
           </h2>
@@ -199,7 +202,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
                   key={mod.id}
                   type="button"
                   onClick={() => setActiveModule(mod.id)}
-                  className="w-full text-left py-3.5 sm:py-5 px-2 transition-colors cursor-pointer group"
+                  className="w-full text-left py-3.5 sm:py-5 transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
@@ -235,7 +238,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
           </div>
 
           {/* Right: Single Calm Focused Stage */}
-          <div className="lg:col-span-7 arch-card rounded-[28px] p-6 sm:p-8 min-h-[440px] flex flex-col justify-between">
+          <div className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[28px] p-6 sm:p-8 min-h-[440px] flex flex-col justify-between">
             {activeModule === 'rest' && (
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink-muted)]">

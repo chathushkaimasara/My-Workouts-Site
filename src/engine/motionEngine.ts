@@ -12,8 +12,7 @@ export function prefersReducedMotion(): boolean {
 
 /**
  * Single unified clock (gsap.ticker) driving Lenis smooth scroll, ScrollTrigger,
- * hero entrance choreography, and scroll-scrubbed progress rail.
- * Sections remain readable at opacity 1 at all times so rapid jumps never leave hidden frames.
+ * hero entrance choreography, scroll-progress rail, and optional pointer flashlight rim.
  */
 export function useSiteMotion(
   rootRef: RefObject<HTMLElement | null>,
@@ -48,16 +47,58 @@ export function useSiteMotion(
 
     document.addEventListener('click', handleAnchorClick);
 
+    // Meng To: gradient-border-flashlight single document-level rAF tracker
+    let rafId = 0;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const updateFlashlight = () => {
+      rafId = 0;
+      const cells = root.querySelectorAll<HTMLElement>('.flashlight-cell');
+      if (cells.length === 0) return;
+      const radius = 240;
+      const rects = Array.from(cells, (el) => ({ el, rect: el.getBoundingClientRect() }));
+      for (const { el, rect } of rects) {
+        const x = pointerX - rect.left;
+        const y = pointerY - rect.top;
+        const dx = Math.max(0, -x, x - rect.width);
+        const dy = Math.max(0, -y, y - rect.height);
+        const lit = Math.hypot(dx, dy) < radius;
+        if (lit) {
+          el.style.setProperty('--fx', `${x.toFixed(1)}px`);
+          el.style.setProperty('--fy', `${y.toFixed(1)}px`);
+          el.style.setProperty('--flash-opacity', '1');
+        } else {
+          el.style.setProperty('--flash-opacity', '0');
+        }
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (reduced || !isFinePointer) return;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (!rafId) rafId = window.requestAnimationFrame(updateFlashlight);
+    };
+
+    const clearFlashlight = () => {
+      const cells = root.querySelectorAll<HTMLElement>('.flashlight-cell');
+      cells.forEach((el) => el.style.setProperty('--flash-opacity', '0'));
+    };
+
+    if (!reduced && isFinePointer) {
+      document.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.addEventListener('pointerleave', clearFlashlight);
+      window.addEventListener('blur', clearFlashlight);
+    }
+
     const ctx = gsap.context(() => {
       if (reduced) {
-        gsap.set('[data-intro], [data-reveal], [data-film-card]', {
-          clearProps: 'all',
-          opacity: 1,
-        });
+        gsap.set('[data-intro], [data-reveal]', { clearProps: 'all', opacity: 1 });
         return;
       }
 
-      // 1. Unified Lenis <-> GSAP Ticker Clock
       lenis = new Lenis({
         duration: 1.0,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -72,7 +113,6 @@ export function useSiteMotion(
       gsap.ticker.add(tickerCb);
       gsap.ticker.lagSmoothing(0);
 
-      // 2. Top Chronometer Progress Rail driven by total scroll progress
       if (progressBarRef.current) {
         gsap.fromTo(
           progressBarRef.current,
@@ -91,7 +131,6 @@ export function useSiteMotion(
         );
       }
 
-      // 3. Hero Entrance Choreography
       const introItems = gsap.utils.toArray<HTMLElement>('[data-intro]');
       if (introItems.length > 0) {
         gsap.from(introItems, {
@@ -104,7 +143,6 @@ export function useSiteMotion(
         });
       }
 
-      // 4. Section Detent Settle (transform-only so fast jumps never expose blank opacity:0 areas)
       const revealBlocks = gsap.utils.toArray<HTMLElement>('[data-reveal]');
       if (revealBlocks.length > 0) {
         ScrollTrigger.batch(revealBlocks, {
@@ -130,13 +168,13 @@ export function useSiteMotion(
     return () => {
       window.removeEventListener('scroll', handleNativeScroll);
       document.removeEventListener('click', handleAnchorClick);
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', clearFlashlight);
+      window.removeEventListener('blur', clearFlashlight);
+      if (rafId) window.cancelAnimationFrame(rafId);
       ctx.revert();
-      if (tickerCb) {
-        gsap.ticker.remove(tickerCb);
-      }
-      if (lenis) {
-        lenis.destroy();
-      }
+      if (tickerCb) gsap.ticker.remove(tickerCb);
+      if (lenis) lenis.destroy();
     };
   }, [rootRef, progressBarRef]);
 }

@@ -29,7 +29,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
   return (
     <section
       id="download"
-      className="py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam py-16 sm:py-28 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
     >
       <div className="mx-auto max-w-[1120px] space-y-20">
         {/* Quiet 3-Column Typographic Privacy Promise */}
@@ -90,7 +90,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
                 href={LINKS.releasesLatest}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`spring-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold ${
+                className={`spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold ${
                   isDark
                     ? 'bg-[#E8F54F] text-[#09090B] hover:bg-[#f2fb7a]'
                     : 'bg-[#09090B] text-white hover:bg-[#27272A]'
@@ -201,7 +201,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-[24px] overflow-hidden border border-[var(--border-hairline)]">
+            <div className="gradient-border-panel shadow-beautiful-lg rounded-[24px] overflow-hidden">
               <img
                 src="images/banner.webp"
                 alt="My Workouts Android app banner"

@@ -23,9 +23,9 @@ export const FooterSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Clean 4-Column Hairline Community Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
-          {COMMUNITY_LINKS.map((item, idx) => {
+        {/* Clean 4-Column Framed Hairline Community Links (with Pointer Flashlight) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-[var(--border-hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] overflow-hidden">
+          {COMMUNITY_LINKS.map((item) => {
             const isMail = item.href.startsWith('mailto:');
             return (
               <a
@@ -33,13 +33,7 @@ export const FooterSection: React.FC = () => {
                 href={item.href}
                 target={isMail ? undefined : '_blank'}
                 rel={isMail ? undefined : 'noopener noreferrer'}
-                className={`py-5 flex items-center justify-between gap-2 group ${
-                  idx === 0
-                    ? 'sm:pr-6'
-                    : idx === 3
-                      ? 'sm:pl-6'
-                      : 'sm:px-6'
-                }`}
+                className="flashlight-cell py-5 px-5 flex items-center justify-between gap-2 group transition-colors hover:bg-[var(--surface)]/60"
               >
                 <div className="min-w-0">
                   <div className="font-display text-sm font-bold text-[var(--ink)]">

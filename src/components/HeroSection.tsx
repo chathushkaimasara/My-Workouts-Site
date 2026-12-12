@@ -1,180 +1,110 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { LINKS, REAL_SCREENSHOTS } from '../data/appData';
-import {
-  DumbbellNavIcon,
-  LiquidPillTabs,
-  MuscularManNavIcon,
-  RunningShoeNavIcon,
-  StockUpNavIcon,
-} from './AppIcons';
+import { LINKS } from '../data/appData';
 
-interface HeroSectionProps {
-  isDark: boolean;
-  frostedEnabled: boolean;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, frostedEnabled }) => {
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  const dockItems = [
-    { id: 'home', label: 'Schedule', icon: <DumbbellNavIcon size={17} /> },
-    { id: 'workout', label: 'Routine', icon: <RunningShoeNavIcon size={18} /> },
-    { id: 'welcome', label: 'Overview', icon: <MuscularManNavIcon size={18} /> },
-    { id: 'progress', label: 'Progress', icon: <StockUpNavIcon size={17} /> },
-  ];
-
-  // Match dock tabs cleanly to the 4 real screenshots
-  const screens = [
-    REAL_SCREENSHOTS[0], // Home
-    REAL_SCREENSHOTS[1], // Workout
-    REAL_SCREENSHOTS[3], // Welcome
-    REAL_SCREENSHOTS[2], // Progress
-  ];
-
-  const currentScreen = screens[activeIdx];
-
+export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative pt-24 sm:pt-28 pb-14 sm:pb-24 px-4 sm:px-6 border-b border-[var(--border-hairline)]"
+      className="section-seam relative pt-28 pb-12 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-16 lg:min-h-[680px] lg:flex lg:items-center px-4 sm:px-6 border-b border-[var(--border-hairline)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1120px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left: Calm Editorial Poster Typography */}
-        <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-          <div data-intro className="flex flex-wrap items-center gap-3 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-            <span className="inline-flex items-center gap-2 text-[var(--ink)] font-semibold">
-              <span className="relative flex h-2 w-2">
-                <span className="live-pulse-halo absolute inline-flex h-full w-full rounded-full bg-[#22C55E]" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]" />
-              </span>
-              v2.5.2
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>Android 8.0+</span>
-            <span aria-hidden="true">·</span>
-            <span>MIT Open Source</span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline">Zero Ads</span>
-          </div>
-
-          <div data-intro className="space-y-4">
-            <div
-              className="font-marker text-2xl sm:text-3xl tracking-wide select-none"
-              style={{ color: isDark ? '#E8F54F' : '#09090B' }}
-            >
-              MY WORKOUTS
-            </div>
-
-            <h1 className="font-display text-[38px] sm:text-6xl xl:text-[66px] font-bold tracking-[-0.04em] leading-[1.02] text-[var(--ink)]">
-              Train Heavy. Track Everything.{' '}
-              <span
-                className={`whitespace-nowrap ${
-                  isDark
-                    ? 'text-[#E8F54F]'
-                    : 'bg-[#E8F54F] text-[#09090B] px-2 py-0.5 rounded-xl inline-block'
-                }`}
-              >
-                Zero Bloat.
-              </span>
-            </h1>
-          </div>
+      <div className="mx-auto max-w-[1120px] w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 items-center">
+        {/* Left: Ultra-minimal stacked editorial typography */}
+        <div className="lg:col-span-6 relative z-20 lg:pr-4">
+          <h1
+            data-intro
+            className="font-condensed font-extrabold uppercase text-[62px] sm:text-[84px] lg:text-[96px] leading-[0.88] tracking-[-0.02em] text-[#F7F7F8]"
+          >
+            Train Heavy.
+            <br />
+            Zero Bloat.
+          </h1>
 
           <p
             data-intro
-            className="text-base sm:text-lg leading-[1.6] text-[var(--ink-muted)] max-w-[520px]"
+            className="mt-6 sm:mt-8 text-[15px] sm:text-[16px] leading-[1.62] text-[#B4B4BC] max-w-[395px]"
+            style={{ textIndent: '2.75rem' }}
           >
-            A local-first strength, body atlas, and GPS running companion for Android. Live rest
-            timer notifications, multi-style run maps, and optional Health Connect plus Google
-            Drive sync.
+            A local-first strength, body atlas, and GPS running companion for Android. Fast workout
+            logs, live rest timers, and optional Health Connect sync.
           </p>
 
-          <div data-intro className="flex flex-wrap items-center gap-4 pt-1">
+          <div data-intro className="mt-8">
             <a
               href={LINKS.releasesLatest}
               target="_blank"
               rel="noopener noreferrer"
-              className={`spring-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold ${
-                isDark
-                  ? 'bg-[#E8F54F] text-[#09090B] hover:bg-[#f2fb7a]'
-                  : 'bg-[#09090B] text-white hover:bg-[#27272A]'
-              }`}
+              className="spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-[6px] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em]"
             >
               <span>Download v2.5.2 APK</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href={LINKS.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`spring-press inline-flex items-center gap-1.5 rounded-full px-5 py-3.5 text-sm font-semibold border ${
-                isDark
-                  ? 'border-white/16 text-white hover:bg-white/6'
-                  : 'border-black/16 text-[#09090B] hover:bg-black/5'
-              }`}
-            >
-              <span>Source on GitHub</span>
-              <ArrowUpRight className="w-4 h-4 opacity-70" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div data-intro className="flex flex-wrap items-center gap-4 text-xs text-[var(--ink-muted)] pt-1">
-            <a href="#download" className="inline-prose-link font-medium text-[var(--ink)] py-1.5">
-              Choose device ABI
-            </a>
+          <div
+            data-intro
+            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/45 tabular-nums"
+          >
+            <span>v2.5.2</span>
             <span aria-hidden="true">·</span>
-            <span>F-Droid coming soon</span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="w-full sm:w-auto">Built in Flutter &amp; Kotlin by Chathushka Imasara</span>
+            <span>Android 8.0+</span>
+            <span aria-hidden="true">·</span>
+            <span>MIT Open Source</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="#download"
+              className="text-white/75 hover:text-white underline underline-offset-4 py-1"
+            >
+              Choose ABI
+            </a>
           </div>
         </div>
 
-        {/* Right: Single Clean Interactive Frame (Zero clutter, zero nested boxes) */}
-        <div data-intro className="lg:col-span-5 flex flex-col items-center">
-          <div
-            className={`w-[244px] sm:w-[276px] aspect-[464/1008] rounded-[26px] overflow-hidden border ${
-              isDark
-                ? 'border-white/16 shadow-[0_32px_80px_rgba(0,0,0,0.8)]'
-                : 'border-black/14 shadow-[0_24px_60px_rgba(9,9,11,0.18)]'
-            }`}
-          >
+        {/* Right: Authentic v2.5.2 Dark Studio Athlete fading seamlessly into OLED canvas */}
+        <div
+          data-intro
+          className="lg:col-span-6 relative flex justify-center lg:justify-end pointer-events-none select-none"
+        >
+          <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[460px] h-[490px] sm:h-[580px] lg:h-[640px] overflow-hidden">
+            <img
+              src="images/hero-athlete.webp"
+              alt="Athlete gripping a heavy 20 kg kettlebell in dark studio lighting"
+              width={960}
+              height={1707}
+              className="w-full h-full object-cover object-[50%_20%] brightness-[0.90] contrast-[1.08] saturate-[0.84]"
+            />
+            {/* Seamless multi-edge dark canvas vignettes so the subject floats in pure midnight black */}
             <div
-              className="flex w-full h-full"
+              aria-hidden="true"
+              className="absolute inset-0"
               style={{
-                transform: `translate3d(-${activeIdx * 100}%, 0, 0)`,
-                transition: 'transform 340ms cubic-bezier(0.28, 0.80, 0.28, 1.0)',
+                background:
+                  'linear-gradient(to right, #050506 0%, rgba(5,5,6,0.58) 12%, rgba(5,5,6,0) 32%)',
               }}
-            >
-              {screens.map((shot) => (
-                <div key={shot.id} className="w-full h-full shrink-0 bg-black">
-                  <img
-                    src={shot.src}
-                    alt={shot.title}
-                    width={shot.width}
-                    height={shot.height}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-4 w-[244px] sm:w-[276px] space-y-2">
-            <div className="flex items-center justify-between px-1 text-xs text-[var(--ink-muted)]">
-              <span className="font-semibold text-[var(--ink)]">{currentScreen.title}</span>
-              <span className="tabular-nums">
-                {activeIdx + 1} / {screens.length}
-              </span>
-            </div>
-            <LiquidPillTabs
-              items={dockItems}
-              activeIndex={activeIdx}
-              onChange={setActiveIdx}
-              frosted={frostedEnabled}
-              isDark={isDark}
-              accentColor={isDark ? '#E8F54F' : '#09090B'}
-              compact
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to left, #050506 0%, rgba(5,5,6,0.52) 10%, rgba(5,5,6,0) 28%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, #050506 0%, rgba(5,5,6,0.55) 9%, rgba(5,5,6,0) 22%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to top, #050506 1%, rgba(5,5,6,0.78) 10%, rgba(5,5,6,0.22) 22%, rgba(5,5,6,0) 40%)',
+              }}
             />
           </div>
         </div>
