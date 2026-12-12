@@ -4,6 +4,7 @@ import { LINKS, TECH_STACK } from '../data/appData';
 
 const COMMUNITY_LINKS = [
   { title: 'GitHub', detail: 'chathushkaimasara/My-Workouts', href: LINKS.repo },
+  { title: 'Orion Store', detail: 'Install via Orion Store', href: LINKS.orionStore },
   { title: 'Telegram', detail: 't.me/myworkoutsapp', href: LINKS.telegram },
   { title: 'Ko-fi', detail: 'ko-fi.com/chathushkaimasara', href: LINKS.kofi },
   { title: 'Email', detail: LINKS.emailAddress, href: LINKS.email },
@@ -23,8 +24,8 @@ export const FooterSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Clean 4-Column Framed Hairline Community Links (with Pointer Flashlight) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-[var(--border-hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] overflow-hidden">
+        {/* Clean 5-Column Framed Hairline Community & Store Links */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 rounded-2xl border border-[var(--border-hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] overflow-hidden">
           {COMMUNITY_LINKS.map((item) => {
             const isMail = item.href.startsWith('mailto:');
             return (

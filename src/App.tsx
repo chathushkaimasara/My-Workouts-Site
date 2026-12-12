@@ -12,7 +12,6 @@ import { useSiteMotion } from './engine/motionEngine';
 export const App: React.FC = () => {
   const [frostedEnabled, setFrostedEnabled] = useState(true);
   const [blurIntensity, setBlurIntensity] = useState(14);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const appRootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -44,12 +43,8 @@ export const App: React.FC = () => {
 
       <div className="container-lines">
         <main id="main-content" tabIndex={-1}>
-          <HeroSection onOpenScreenshot={(idx) => setLightboxIdx(idx)} />
-          <AppScreensSection
-            activeLightboxIdx={lightboxIdx}
-            onOpenLightbox={setLightboxIdx}
-            onCloseLightbox={() => setLightboxIdx(null)}
-          />
+          <HeroSection />
+          <AppScreensSection />
           <FeatureShowcase isDark={true} />
           <ThemePlayground
             frostedEnabled={frostedEnabled}

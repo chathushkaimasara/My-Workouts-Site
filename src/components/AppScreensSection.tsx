@@ -1,20 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { REAL_SCREENSHOTS } from '../data/appData';
 
-interface AppScreensSectionProps {
-  activeLightboxIdx: number | null;
-  onOpenLightbox: (index: number) => void;
-  onCloseLightbox: () => void;
-}
-
-export const AppScreensSection: React.FC<AppScreensSectionProps> = ({
-  activeLightboxIdx,
-  onOpenLightbox,
-  onCloseLightbox,
-}) => {
+export const AppScreensSection: React.FC = () => {
+  const [activeLightboxIdx, setActiveLightboxIdx] = useState<number | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  const onOpenLightbox = (index: number) => setActiveLightboxIdx(index);
+  const onCloseLightbox = () => setActiveLightboxIdx(null);
 
   useEffect(() => {
     if (activeLightboxIdx !== null) {
@@ -44,7 +38,7 @@ export const AppScreensSection: React.FC<AppScreensSectionProps> = ({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeLightboxIdx, onCloseLightbox, onOpenLightbox]);
+  }, [activeLightboxIdx]);
 
   const activeShot =
     activeLightboxIdx !== null ? REAL_SCREENSHOTS[activeLightboxIdx] ?? null : null;
@@ -61,7 +55,7 @@ export const AppScreensSection: React.FC<AppScreensSectionProps> = ({
         >
           <div className="max-w-[600px]">
             <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
-              Inside My Workouts v2.5.2
+              Inside My Workouts
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[var(--ink)]">
               Built for Fast Sets on the Floor.

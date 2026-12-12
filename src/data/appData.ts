@@ -1,6 +1,8 @@
 export const LINKS = {
   repo: 'https://github.com/chathushkaimasara/My-Workouts',
   releasesLatest: 'https://github.com/chathushkaimasara/My-Workouts/releases/latest',
+  releasesAll: 'https://github.com/chathushkaimasara/My-Workouts/releases',
+  orionStore: 'https://rookieenough.github.io/Orion-Data/app/?id=my-workouts',
   developerProfile: 'https://github.com/chathushkaimasara',
   telegram: 'https://t.me/myworkoutsapp',
   kofi: 'https://ko-fi.com/chathushkaimasara',
@@ -343,29 +345,6 @@ export const APK_BUILDS: ApkBuildOption[] = [
     abi: 'x86_64',
     title: 'Android x86_64 tablets & emulators',
     description: 'Native binary for Intel/AMD Android tablets, ChromeOS containers, and emulators.',
-  },
-];
-
-export const RELEASE_NOTES_252 = [
-  {
-    title: 'Instant Rest Timer Live Notification Teardown Sync',
-    detail:
-      'Calls stopForeground before notification cancellation with a cancellation race guard and Reset dismissal so Stop, Skip, Uncheck, or Reset dismisses both the in-app pill and Android live notification immediately.',
-  },
-  {
-    title: 'Zero-Jank Navigation & Snappy Settings Pop-Out',
-    detail:
-      'Tuned horizontal tab sliding, lazy micro-interaction controllers, isolated list repaints, and anchored top-right Settings pop-out scaling.',
-  },
-  {
-    title: 'Centered Floating Dock Pill Alignment',
-    detail:
-      'Recentered the workout icon cleanly inside the gliding floating bottom dock across phone screen widths.',
-  },
-  {
-    title: 'Smooth Animated Map Camera Recentering',
-    detail:
-      'Interpolated camera panning and zoom recentering when enabling GPS tracking or tapping the my_location button in the Running Tracker.',
   },
 ];
 

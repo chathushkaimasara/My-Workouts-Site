@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Copy, Download } from 'lucide-react';
-import { APK_BUILDS, LINKS, RELEASE_NOTES_252 } from '../data/appData';
+import { APK_BUILDS, LINKS } from '../data/appData';
 
 interface DownloadSectionProps {
   isDark: boolean;
@@ -14,7 +14,6 @@ flutter build apk --release --split-per-abi`;
 export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
   const [copied, setCopied] = useState(false);
   const [showSource, setShowSource] = useState(false);
-  const [showChangelog, setShowChangelog] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -74,18 +73,18 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
                 className="text-xs font-bold uppercase tracking-wider"
                 style={{ color: 'var(--status-green)' }}
               >
-                Release v2.5.2 · Android 8.0+
+                Official Releases · Android 8.0+
               </span>
               <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[var(--ink)] mt-2">
                 Get My Workouts
               </h2>
               <p className="mt-3 text-base text-[var(--ink-muted)] leading-[1.6]">
-                Download the matching split APK directly from GitHub Releases, or compile locally
-                from source.
+                Download the latest split APK from GitHub Releases, install from the Orion Store, or
+                compile locally from source.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href={LINKS.releasesLatest}
                 target="_blank"
@@ -102,10 +101,20 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
               </a>
 
               <a
+                href={LINKS.orionStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="spring-press inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-semibold border border-white/18 text-white hover:bg-white/6"
+              >
+                <span>Orion Store</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </a>
+
+              <a
                 href={LINKS.fdroidUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-prose-link text-xs font-semibold py-2"
+                className="inline-prose-link text-xs font-semibold py-2 px-1"
                 style={{ color: 'var(--status-blue)' }}
               >
                 F-Droid · Coming Soon
@@ -143,17 +152,17 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
               ))}
             </div>
 
-            {/* Subtle Collapsible Source & Changelog Toggles */}
+            {/* Live GitHub Release History & Collapsible Build Command */}
             <div className="flex flex-wrap items-center gap-5 pt-1 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => setShowChangelog((v) => !v)}
-                aria-expanded={showChangelog}
-                className="inline-flex items-center gap-1.5 py-1.5 text-[var(--ink)] cursor-pointer hover:opacity-80"
+              <a
+                href={LINKS.releasesAll}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 py-1.5 text-[var(--ink)] hover:opacity-80"
               >
-                <span>v2.5.2 Release Notes</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showChangelog ? 'rotate-180' : ''}`} />
-              </button>
+                <span>All Release Changelogs</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              </a>
               <button
                 type="button"
                 onClick={() => setShowSource((v) => !v)}
@@ -164,17 +173,6 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showSource ? 'rotate-180' : ''}`} />
               </button>
             </div>
-
-            {showChangelog && (
-              <div className="space-y-3 pt-2 border-t border-[var(--border-hairline)]">
-                {RELEASE_NOTES_252.map((note) => (
-                  <div key={note.title} className="text-xs leading-relaxed">
-                    <div className="font-bold text-[var(--ink)]">{note.title}</div>
-                    <div className="text-[var(--ink-muted)] mt-0.5">{note.detail}</div>
-                  </div>
-                ))}
-              </div>
-            )}
 
             {showSource && (
               <div className="space-y-2 pt-2 border-t border-[var(--border-hairline)]">
