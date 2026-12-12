@@ -1,16 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { BentoHighlights } from './components/BentoHighlights';
+import React, { useEffect, useRef, useState } from 'react';
 import { DownloadSection } from './components/DownloadSection';
+import { FeatureShowcase } from './components/FeatureShowcase';
 import { FloatingNavbar } from './components/FloatingNavbar';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
-import { PrivacyPromise } from './components/PrivacyPromise';
 import { ThemePlayground } from './components/ThemePlayground';
+import { useSiteMotion } from './engine/motionEngine';
 
 export const App: React.FC = () => {
   const [isDark, setIsDark] = useState(true);
   const [frostedEnabled, setFrostedEnabled] = useState(true);
   const [blurIntensity, setBlurIntensity] = useState(14);
+
+  const appRootRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useSiteMotion(appRootRef, progressBarRef);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -28,17 +33,24 @@ export const App: React.FC = () => {
   }, [blurIntensity]);
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] selection:bg-[#E8F54F] selection:text-black">
+    <div
+      ref={appRootRef}
+      className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] selection:bg-[#E8F54F] selection:text-[#09090B]"
+    >
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <FloatingNavbar
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         frostedEnabled={frostedEnabled}
-        onToggleFrosted={() => setFrostedEnabled((prev) => !prev)}
+        progressBarRef={progressBarRef}
       />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection isDark={isDark} frostedEnabled={frostedEnabled} />
-        <BentoHighlights isDark={isDark} frostedEnabled={frostedEnabled} />
+        <FeatureShowcase isDark={isDark} />
         <ThemePlayground
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
@@ -47,11 +59,10 @@ export const App: React.FC = () => {
           blurIntensity={blurIntensity}
           onChangeBlurIntensity={setBlurIntensity}
         />
-        <PrivacyPromise isDark={isDark} frostedEnabled={frostedEnabled} />
-        <DownloadSection isDark={isDark} frostedEnabled={frostedEnabled} />
+        <DownloadSection isDark={isDark} />
       </main>
 
-      <FooterSection isDark={isDark} frostedEnabled={frostedEnabled} />
+      <FooterSection />
     </div>
   );
 };

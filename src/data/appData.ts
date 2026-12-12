@@ -201,19 +201,19 @@ export const MAP_PROVIDERS: MapProviderItem[] = [
   {
     id: 'osm_standard',
     name: 'OpenStreetMap',
-    subtitle: 'Free • No API key required',
+    subtitle: 'Free, no API key required',
     attribution: '© OpenStreetMap contributors',
   },
   {
     id: 'osm_hot',
     name: 'OSM Humanitarian',
-    subtitle: 'Free • Clean street style',
+    subtitle: 'Free clean street style',
     attribution: '© OpenStreetMap contributors · HOT',
   },
   {
     id: 'opentopomap',
     name: 'OpenTopoMap',
-    subtitle: 'Free • Terrain & trails (z17)',
+    subtitle: 'Free terrain & trails (z17)',
     attribution: '© OpenTopoMap (CC-BY-SA)',
   },
   {
@@ -353,14 +353,14 @@ export const RELEASE_NOTES_252 = [
       'Calls stopForeground before notification cancellation with a cancellation race guard and Reset dismissal so Stop, Skip, Uncheck, or Reset dismisses both the in-app pill and Android live notification immediately.',
   },
   {
-    title: 'Zero-Jank Navigation & Smooth Settings Pop-Out',
+    title: 'Zero-Jank Navigation & Snappy Settings Pop-Out',
     detail:
-      'Tuned horizontal PageView tab transitions, lazy micro-interaction animation controllers, RepaintBoundary wrapping, and anchored top-right Settings pop-out scaling.',
+      'Tuned horizontal tab sliding, lazy micro-interaction controllers, isolated list repaints, and anchored top-right Settings pop-out scaling.',
   },
   {
-    title: 'Centered Navbar Dumbbell Pill Alignment',
+    title: 'Centered Floating Dock Pill Alignment',
     detail:
-      'Recentered the dumbbell icon cleanly inside the gliding LiquidPillIndicator floating bottom dock across screen widths.',
+      'Recentered the workout icon cleanly inside the gliding floating bottom dock across phone screen widths.',
   },
   {
     title: 'Smooth Animated Map Camera Recentering',
