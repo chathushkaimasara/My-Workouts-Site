@@ -18,51 +18,53 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({ progressBarRef }
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  // Passive rAF scroll spy aligned to the reading line + scrolled header bar state
+  // Zero-reflow IntersectionObserver reading-band scroll spy + cheap passive scrollY check
   useEffect(() => {
     let rafId = 0;
 
-    const updateActive = () => {
+    const checkScrolled = () => {
       rafId = 0;
       const isScrolled = window.scrollY > 36;
       setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
-
-      const readingLine = window.innerHeight * 0.36;
-      let current: string | null = null;
-
-      for (const item of NAV_LINKS) {
-        const el = document.querySelector<HTMLElement>(item.href);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= readingLine) {
-          current = item.href;
-        }
-      }
-
-      setActiveHref((prev) => (prev === current ? prev : current));
     };
 
     const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateActive);
-      }
+      if (!rafId) rafId = window.requestAnimationFrame(checkScrolled);
     };
 
-    updateActive();
+    checkScrolled();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+
+    const observedIds = ['#top', ...NAV_LINKS.map((l) => l.href)];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            setActiveHref(id === '#top' ? null : id);
+          }
+        }
+      },
+      { rootMargin: '-28% 0px -60% 0px', threshold: 0 }
+    );
+
+    observedIds.forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el) observer.observe(el);
+    });
+
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      observer.disconnect();
     };
   }, []);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-200 ${
         scrolled
-          ? 'bg-[#050506]/86 backdrop-blur-xl border-b border-white/[0.08]'
+          ? 'bg-[#050506]/90 md:bg-[#050506]/84 md:backdrop-blur-md border-b border-white/[0.08]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >

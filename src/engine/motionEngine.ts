@@ -26,9 +26,6 @@ export function useSiteMotion(
     let lenis: Lenis | null = null;
     let tickerCb: ((time: number) => void) | null = null;
 
-    const handleNativeScroll = () => ScrollTrigger.update();
-    window.addEventListener('scroll', handleNativeScroll, { passive: true });
-
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -39,7 +36,7 @@ export function useSiteMotion(
       if (!dest) return;
       e.preventDefault();
       if (lenis && !reduced) {
-        lenis.scrollTo(dest as HTMLElement, { offset: -76 });
+        lenis.scrollTo(dest as HTMLElement, { offset: -68 });
       } else {
         dest.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       }
@@ -99,11 +96,11 @@ export function useSiteMotion(
         return;
       }
 
+      // Snappy GPU-aligned wheel smoothing on desktop; mobile touch stays raw hardware momentum
       lenis = new Lenis({
-        duration: 1.0,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.12,
         smoothWheel: true,
-        touchMultiplier: 1.35,
+        wheelMultiplier: 1.0,
       });
 
       lenis.on('scroll', ScrollTrigger.update);
@@ -111,7 +108,7 @@ export function useSiteMotion(
         lenis?.raf(time * 1000);
       };
       gsap.ticker.add(tickerCb);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
 
       if (progressBarRef.current) {
         gsap.fromTo(
@@ -169,6 +166,27 @@ export function useSiteMotion(
       // Smooth GPU-only scroll parallax layers on desktop (mm cleans up automatically)
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1024px)', () => {
+        const heroLayers = gsap.utils.toArray<HTMLElement>('[data-scroll-hero]');
+        heroLayers.forEach((el) => {
+          const distance = parseFloat(el.dataset.scrollHero || '0');
+          if (!distance) return;
+          gsap.fromTo(
+            el,
+            { y: 0 },
+            {
+              y: distance,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#top',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.35,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+
         const parallaxNodes = gsap.utils.toArray<HTMLElement>('[data-scroll-y]');
         parallaxNodes.forEach((el) => {
           const distance = parseFloat(el.dataset.scrollY || '0');
@@ -183,7 +201,7 @@ export function useSiteMotion(
                 trigger: el.closest('section') ?? el,
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: 0.55,
+                scrub: 0.4,
                 invalidateOnRefresh: true,
               },
             }
@@ -193,7 +211,6 @@ export function useSiteMotion(
     }, root);
 
     return () => {
-      window.removeEventListener('scroll', handleNativeScroll);
       document.removeEventListener('click', handleAnchorClick);
       document.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', clearFlashlight);

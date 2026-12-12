@@ -60,9 +60,9 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
   return (
     <section
       id="customize"
-      className="section-seam py-16 sm:py-28 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
+      className="scroll-mt-16 section-seam py-12 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[1640px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="mx-auto max-w-[1640px] grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         {/* Left: Calm Minimal Controls */}
         <div className="lg:col-span-7 space-y-8">
           <div data-reveal>
@@ -115,7 +115,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                     }}
                     aria-label={preset.name}
                     title={preset.name}
-                    className={`spring-press w-8 h-8 rounded-full border-2 cursor-pointer ${
+                    className={`spring-press w-9 h-9 sm:w-8 sm:h-8 rounded-full border-2 cursor-pointer ${
                       selected
                         ? 'border-white scale-110'
                         : 'border-white/20 opacity-80 hover:opacity-100'
@@ -144,7 +144,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                       onClick={() => setIndicatorId(opt.id)}
                       aria-label={opt.name}
                       title={opt.name}
-                      className={`w-6 h-6 rounded-full border-2 cursor-pointer transition-transform ${
+                      className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full border-2 cursor-pointer transition-transform ${
                         active
                           ? 'border-white scale-115'
                           : 'border-transparent opacity-80 hover:opacity-100'

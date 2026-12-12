@@ -12,8 +12,8 @@ const COMMUNITY_LINKS = [
 
 export const FooterSection: React.FC = () => {
   return (
-    <footer className="py-14 sm:py-20 px-4 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-[1640px] space-y-12">
+    <footer className="py-12 sm:py-20 px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1640px] space-y-10 sm:space-y-12">
         {/* Minimal Typographic Tech Stack */}
         <div className="space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">

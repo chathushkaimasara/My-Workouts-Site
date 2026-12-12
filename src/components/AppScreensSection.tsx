@@ -46,12 +46,12 @@ export const AppScreensSection: React.FC = () => {
   return (
     <section
       id="screens"
-      className="section-seam py-16 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)] overflow-hidden"
+      className="scroll-mt-16 section-seam py-12 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)] overflow-hidden"
     >
       <div className="mx-auto max-w-[1640px]">
         <div
           data-reveal
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-16"
         >
           <div className="max-w-[600px]">
             <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
@@ -67,13 +67,13 @@ export const AppScreensSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 pb-4 lg:pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-7 pb-2 lg:pb-8">
           {REAL_SCREENSHOTS.map((shot, idx) => {
             const isEven = idx % 2 === 1;
             return (
               <div
                 key={shot.id}
-                data-scroll-y={isEven ? '30' : '-24'}
+                data-scroll-y={isEven ? '26' : '-22'}
                 className={isEven ? 'lg:mt-8' : ''}
               >
                 <div data-reveal>
@@ -82,7 +82,7 @@ export const AppScreensSection: React.FC = () => {
                     onClick={() => onOpenLightbox(idx)}
                     className="spring-press group w-full text-left cursor-pointer"
                   >
-                    <div className="gradient-border-panel shadow-beautiful-lg rounded-[22px] overflow-hidden bg-[#0E0E11] aspect-[464/1008] relative">
+                    <div className="gradient-border-panel shadow-beautiful-lg rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#0E0E11] aspect-[464/1008] relative">
                       <img
                         src={shot.src}
                         alt={shot.title}
@@ -93,16 +93,16 @@ export const AppScreensSection: React.FC = () => {
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-3 right-3 flex items-center justify-center w-8 h-8 rounded-full bg-black/75 border border-white/18 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-md"
+                        className="hidden sm:flex absolute bottom-3 right-3 items-center justify-center w-8 h-8 rounded-full bg-black/75 border border-white/18 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-md"
                       >
                         <Expand className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                    <div className="mt-3.5 flex items-center justify-between gap-2 px-1">
-                      <span className="font-display text-sm font-bold text-[var(--ink)]">
+                    <div className="mt-2.5 sm:mt-3.5 flex items-center justify-between gap-2 px-0.5 sm:px-1">
+                      <span className="font-display text-xs sm:text-sm font-bold text-[var(--ink)] leading-snug">
                         {shot.title}
                       </span>
-                      <span className="text-[11px] font-mono text-[var(--ink-muted)] tabular-nums">
+                      <span className="text-[10px] sm:text-[11px] font-mono text-[var(--ink-muted)] tabular-nums shrink-0">
                         0{idx + 1}
                       </span>
                     </div>

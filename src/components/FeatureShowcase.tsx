@@ -13,8 +13,9 @@ import {
 import { MAP_COLOR_THEMES, MAP_PROVIDERS, type MapProviderItem } from '../data/appData';
 import { CartographicMap } from './CartographicMap';
 
+const preloadBodyAtlas = () => import('./BodyAtlasSvg');
 const BodyAtlasSvg = lazy(() =>
-  import('./BodyAtlasSvg').then((m) => ({ default: m.BodyAtlasSvg }))
+  preloadBodyAtlas().then((m) => ({ default: m.BodyAtlasSvg }))
 );
 
 interface FeatureShowcaseProps {
@@ -167,6 +168,13 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
   const muscleList = atlasSide === 'front' ? FRONT_MUSCLES : BACK_MUSCLES;
   const activeMuscle = muscleList.find((m) => m.id === muscleId) ?? muscleList[0];
 
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void preloadBodyAtlas();
+    }, 800);
+    return () => window.clearTimeout(id);
+  }, []);
+
   const convertVal = (cm: number) => {
     if (atlasUnit === 'in') return (cm / 2.54).toFixed(1);
     if (atlasUnit === 'mm') return Math.round(cm * 10).toString();
@@ -176,10 +184,10 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
   return (
     <section
       id="product"
-      className="section-seam py-16 sm:py-28 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
+      className="scroll-mt-16 section-seam py-12 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
       <div className="mx-auto max-w-[1640px]">
-        <div data-reveal className="max-w-[580px] mb-12 sm:mb-16">
+        <div data-reveal className="max-w-[580px] mb-8 sm:mb-16">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
             System Instruments
           </div>
@@ -192,7 +200,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
         </div>
 
         {/* Minimal 5/7 Architectural Index + Single Focused Instrument Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-start">
           {/* Left: Clean Hairline Index List (zero box clutter) */}
           <div
             data-reveal
@@ -204,12 +212,14 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
                 <button
                   key={mod.id}
                   type="button"
+                  onMouseEnter={mod.id === 'atlas' ? preloadBodyAtlas : undefined}
+                  onFocus={mod.id === 'atlas' ? preloadBodyAtlas : undefined}
                   onClick={() => setActiveModule(mod.id)}
-                  className="w-full text-left py-3.5 sm:py-5 transition-colors cursor-pointer group"
+                  className="w-full text-left py-3 sm:py-5 transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`font-display text-lg font-bold tracking-tight transition-colors ${
+                      className={`font-display text-base sm:text-lg font-bold tracking-tight transition-colors ${
                         active
                           ? isDark
                             ? 'text-[#E8F54F]'
@@ -231,7 +241,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
                     />
                   </div>
                   {active && (
-                    <p className="mt-2 text-sm text-[var(--ink-muted)] leading-[1.58]">
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-[1.55]">
                       {mod.summary}
                     </p>
                   )}
@@ -243,7 +253,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
           {/* Right: Single Calm Focused Stage */}
           <div
             data-reveal
-            className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[28px] p-6 sm:p-8 min-h-[440px] flex flex-col justify-between"
+            className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[22px] sm:rounded-[28px] p-4 sm:p-8 min-h-[340px] sm:min-h-[430px] flex flex-col justify-between"
           >
             {activeModule === 'rest' && (
               <div className="space-y-5">
@@ -510,7 +520,7 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
                         onClick={() => setMapColorId(c.id)}
                         aria-label={`Map color ${c.name}`}
                         title={c.name}
-                        className={`w-6 h-6 rounded-full border-2 cursor-pointer ${
+                        className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full border-2 cursor-pointer ${
                           c.id === mapColorId
                             ? isDark
                               ? 'border-white scale-110'
@@ -600,7 +610,13 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
                       isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-[#F2F2F7] border-black/10'
                     }`}
                   >
-                    <Suspense fallback={<div className="w-full h-full" />}>
+                    <Suspense
+                      fallback={
+                        <div className="text-xs font-mono text-[var(--ink-muted)]">
+                          Loading anatomy atlas...
+                        </div>
+                      }
+                    >
                       <BodyAtlasSvg
                         sex={atlasSex}
                         side={atlasSide}

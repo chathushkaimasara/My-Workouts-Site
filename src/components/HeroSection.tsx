@@ -72,45 +72,58 @@ export const HeroSection: React.FC = () => {
     <section
       ref={heroRef}
       id="top"
-      className="section-seam relative pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-24 lg:pb-16 lg:min-h-[700px] lg:flex lg:items-center px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)] overflow-hidden"
+      className="section-seam relative pt-20 pb-8 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-16 lg:min-h-[700px] lg:flex lg:items-center px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)] overflow-hidden"
     >
-      <div className="mx-auto max-w-[1640px] w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="mx-auto max-w-[1640px] w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-6 items-center">
         {/* Left: Flush Minimal Editorial Stack + CTA */}
-        <div data-scroll-y="-34" className="lg:col-span-5 relative z-20">
+        <div data-scroll-hero="-26" className="lg:col-span-5 relative z-20">
           <h1
             data-intro
-            className="font-condensed font-extrabold uppercase text-[62px] sm:text-[86px] lg:text-[98px] xl:text-[108px] leading-[0.89] tracking-[-0.02em] text-[#F7F7F8]"
+            className="font-condensed font-extrabold uppercase text-[54px] sm:text-[84px] lg:text-[98px] xl:text-[108px] leading-[0.89] tracking-[-0.02em] text-[#F7F7F8]"
           >
             Train Heavy.
             <br />
             Zero{' '}
-            <span className="relative inline-block px-2 -mx-1">
+            <span className="relative inline-block px-3 -mx-1">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-2 inset-y-[0.06em] rounded-[4px] bg-[#E8F54F]/30 blur-lg"
+                className="pointer-events-none absolute -inset-x-2 inset-y-[0.06em] rounded-full bg-[#E8F54F]/25 blur-lg"
               />
-              <span
+              {/* Organic hand-swept paint brush stroke behind BLOAT */}
+              <svg
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-[0.04em] top-[0.09em] -skew-x-6 rounded-[4px] bg-[#E8F54F] shadow-[0_0_28px_rgba(232,245,79,0.28)]"
-              />
+                viewBox="0 0 280 116"
+                preserveAspectRatio="none"
+                className="brush-highlight-stroke pointer-events-none absolute -inset-x-2 -inset-y-1 w-[calc(100%+16px)] h-[calc(100%+8px)]"
+              >
+                <path
+                  d="M16 24 C74 14, 178 9, 266 18 C276 20, 272 29, 258 34 C272 38, 277 49, 263 55 C271 63, 276 79, 259 90 C196 99, 88 103, 18 93 C6 90, 5 77, 17 70 C4 62, 6 47, 20 42 C5 36, 4 27, 16 24 Z"
+                  fill="#E8F54F"
+                />
+                <path
+                  d="M238 12 C256 10, 271 12, 279 16 C272 20, 254 20, 240 18 Z M0 83 C9 79, 24 81, 34 86 C21 91, 8 90, 0 83 Z"
+                  fill="#E8F54F"
+                  fillOpacity="0.72"
+                />
+              </svg>
               <span className="relative z-10 text-[#09090B]">Bloat.</span>
             </span>
           </h1>
 
           <p
             data-intro
-            className="mt-6 sm:mt-8 text-[15px] sm:text-[16px] leading-[1.62] text-[#B4B4BC] max-w-[430px]"
+            className="mt-4 sm:mt-7 text-[15px] sm:text-[16px] leading-[1.6] text-[#B4B4BC] max-w-[430px]"
           >
             A local-first strength, body atlas, and GPS running companion for Android. Fast workout
             logs, live rest timers, and optional Health Connect sync.
           </p>
 
-          <div data-intro className="mt-8 flex flex-wrap items-center gap-4">
+          <div data-intro className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-4">
             <a
               href={LINKS.releasesLatest}
               target="_blank"
               rel="noopener noreferrer"
-              className="spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-[6px] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em]"
+              className="spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-[6px] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F] px-5 py-3 sm:px-7 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.13em]"
             >
               <span>Download Latest APK</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -120,7 +133,7 @@ export const HeroSection: React.FC = () => {
               href={LINKS.orionStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="spring-press inline-flex items-center gap-1.5 rounded-[6px] border border-white/18 text-white hover:bg-white/6 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]"
+              className="spring-press inline-flex items-center gap-1.5 rounded-[6px] border border-white/18 text-white hover:bg-white/6 px-4 py-3 sm:px-5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]"
             >
               <span>Orion Store</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
@@ -129,7 +142,7 @@ export const HeroSection: React.FC = () => {
 
           <div
             data-intro
-            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/45 tabular-nums"
+            className="mt-4 sm:mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] uppercase tracking-[0.12em] text-white/45 tabular-nums"
           >
             <span>Android 8.0+</span>
             <span aria-hidden="true">·</span>
@@ -151,14 +164,14 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Athlete centered-left in the right stage so her extended back stays cleanly inside frame */}
+        {/* Right: Balanced rightward placement inside desktop stage with clean dark breathing margin */}
         <div
-          data-scroll-y="40"
-          className="lg:col-span-7 relative flex justify-center lg:justify-center lg:-ml-6 pointer-events-none select-none"
+          data-scroll-hero="34"
+          className="lg:col-span-7 relative flex justify-center lg:justify-end pointer-events-none select-none"
         >
           <div
             data-intro
-            className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px] h-[490px] sm:h-[580px] lg:h-[650px] overflow-hidden"
+            className="relative w-full max-w-[390px] sm:max-w-[500px] lg:max-w-[590px] lg:mr-3 xl:mr-8 h-[350px] sm:h-[500px] lg:h-[640px] overflow-hidden"
             style={{
               WebkitMaskImage:
                 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 11%, #000 74%, rgba(0,0,0,0) 98%), linear-gradient(to right, rgba(0,0,0,0) 0%, #000 16%, #000 84%, rgba(0,0,0,0) 99%)',
