@@ -24,17 +24,24 @@ export const FooterSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Clean 5-Column Framed Hairline Community & Store Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 rounded-2xl border border-[var(--border-hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] overflow-hidden">
-          {COMMUNITY_LINKS.map((item) => {
+        {/* Clean 2-col Mobile / 5-col Desktop Framed Hairline Community & Store Links */}
+        <div className="grid grid-cols-2 lg:grid-cols-5 rounded-2xl border border-[var(--border-hairline)] overflow-hidden">
+          {COMMUNITY_LINKS.map((item, idx) => {
             const isMail = item.href.startsWith('mailto:');
+            const isLastFull = idx === COMMUNITY_LINKS.length - 1;
             return (
               <a
                 key={item.title}
                 href={item.href}
                 target={isMail ? undefined : '_blank'}
                 rel={isMail ? undefined : 'noopener noreferrer'}
-                className="flashlight-cell py-5 px-5 flex items-center justify-between gap-2 group transition-colors hover:bg-[var(--surface)]/60"
+                className={`flashlight-cell py-4 px-4 sm:py-5 sm:px-5 flex items-center justify-between gap-2 group transition-colors hover:bg-[var(--surface)]/60 border-[var(--border-hairline)] ${
+                  isLastFull
+                    ? 'col-span-2 lg:col-span-1 border-t lg:border-t-0 lg:border-l'
+                    : `${idx % 2 === 1 ? 'border-l' : ''} ${idx >= 2 ? 'border-t lg:border-t-0' : ''} ${
+                        idx > 0 ? 'lg:border-l' : ''
+                      }`
+                }`}
               >
                 <div className="min-w-0">
                   <div className="font-display text-sm font-bold text-[var(--ink)]">

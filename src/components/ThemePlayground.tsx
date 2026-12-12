@@ -63,9 +63,9 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
       className="scroll-mt-16 section-seam py-12 sm:py-24 px-4 sm:px-8 lg:px-12 border-b border-[var(--border-hairline)]"
     >
       <div className="mx-auto max-w-[1640px] grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-        {/* Left: Calm Minimal Controls */}
-        <div className="lg:col-span-7 space-y-8">
-          <div data-reveal>
+        {/* Heading on mobile stays above preview card; left column holds controls on desktop */}
+        <div className="lg:col-span-7 space-y-6 sm:space-y-8 order-2 lg:order-1">
+          <div data-reveal className="hidden lg:block">
             <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
               Surface &amp; Material Engine
             </div>
@@ -98,7 +98,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-8 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               {THEME_PRESETS.map((preset) => {
                 const selected = !materialYou && preset.id === selectedPresetId;
                 const gradient =
@@ -115,7 +115,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                     }}
                     aria-label={preset.name}
                     title={preset.name}
-                    className={`spring-press w-9 h-9 sm:w-8 sm:h-8 rounded-full border-2 cursor-pointer ${
+                    className={`spring-press w-full max-w-[34px] aspect-square sm:w-8 sm:h-8 sm:max-w-none rounded-full border-2 cursor-pointer mx-auto sm:mx-0 ${
                       selected
                         ? 'border-white scale-110'
                         : 'border-white/20 opacity-80 hover:opacity-100'
@@ -133,7 +133,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
               <div className="text-xs font-semibold text-[var(--ink)]">
                 Live Indicator · <span className="text-[var(--ink-muted)]">{activeIndicator.name}</span>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="grid grid-cols-9 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 {LIVE_INDICATOR_PRESETS.map((opt) => {
                   const active = opt.id === indicatorId;
                   const dotHex = opt.hex ?? (activePreset.isMidnight ? '#22C55E' : previewAccent);
@@ -144,7 +144,7 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
                       onClick={() => setIndicatorId(opt.id)}
                       aria-label={opt.name}
                       title={opt.name}
-                      className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full border-2 cursor-pointer transition-transform ${
+                      className={`w-full max-w-[28px] aspect-square sm:w-6 sm:h-6 sm:max-w-none rounded-full border-2 cursor-pointer transition-transform mx-auto sm:mx-0 ${
                         active
                           ? 'border-white scale-115'
                           : 'border-transparent opacity-80 hover:opacity-100'
@@ -242,10 +242,22 @@ export const ThemePlayground: React.FC<ThemePlaygroundProps> = ({
           </div>
         </div>
 
-        {/* Right: Single Calm Hardware Preview Card over Geometric Wallpaper Layer */}
-        <div data-reveal className="lg:col-span-5">
+        {/* Right: Single Calm Hardware Preview Card over Geometric Wallpaper Layer (shows above controls on mobile) */}
+        <div data-reveal className="lg:col-span-5 order-1 lg:order-2 space-y-6">
+          <div className="lg:hidden">
+            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-2.5">
+              Surface &amp; Material Engine
+            </div>
+            <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]">
+              Make It Yours
+            </h2>
+            <p className="mt-2.5 text-sm text-[var(--ink-muted)] leading-[1.58]">
+              Eight curated presets, Android 12+ Material You harmonization, three launcher icons,
+              and adjustable Frosted Glass.
+            </p>
+          </div>
           <div
-            className="gradient-border-panel shadow-beautiful-lg relative rounded-[28px] p-6 sm:p-8 min-h-[360px] flex flex-col justify-center overflow-hidden transition-colors duration-300"
+            className="gradient-border-panel shadow-beautiful-lg relative rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 min-h-[290px] sm:min-h-[360px] flex flex-col justify-center overflow-hidden transition-colors duration-300"
             style={{
               backgroundColor: '#09090B',
             }}

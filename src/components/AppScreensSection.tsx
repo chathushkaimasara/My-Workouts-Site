@@ -67,14 +67,16 @@ export const AppScreensSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-7 pb-2 lg:pb-8">
+        <div className="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-7 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 pb-3 lg:pb-8 no-scrollbar">
           {REAL_SCREENSHOTS.map((shot, idx) => {
             const isEven = idx % 2 === 1;
             return (
               <div
                 key={shot.id}
                 data-scroll-y={isEven ? '26' : '-22'}
-                className={isEven ? 'lg:mt-8' : ''}
+                className={`w-[66vw] max-w-[268px] sm:w-[44vw] sm:max-w-[300px] shrink-0 snap-start lg:w-auto lg:max-w-none ${
+                  isEven ? 'lg:mt-8' : ''
+                }`}
               >
                 <div data-reveal>
                   <button
@@ -82,7 +84,7 @@ export const AppScreensSection: React.FC = () => {
                     onClick={() => onOpenLightbox(idx)}
                     className="spring-press group w-full text-left cursor-pointer"
                   >
-                    <div className="gradient-border-panel shadow-beautiful-lg rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#0E0E11] aspect-[464/1008] relative">
+                    <div className="gradient-border-panel shadow-beautiful-lg rounded-[18px] sm:rounded-[22px] overflow-hidden bg-[#0E0E11] aspect-[464/1008] relative">
                       <img
                         src={shot.src}
                         alt={shot.title}
@@ -98,11 +100,11 @@ export const AppScreensSection: React.FC = () => {
                         <Expand className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                    <div className="mt-2.5 sm:mt-3.5 flex items-center justify-between gap-2 px-0.5 sm:px-1">
-                      <span className="font-display text-xs sm:text-sm font-bold text-[var(--ink)] leading-snug">
+                    <div className="mt-3 flex items-center justify-between gap-2 px-0.5 sm:px-1">
+                      <span className="font-display text-xs sm:text-sm font-bold text-[var(--ink)] leading-snug truncate">
                         {shot.title}
                       </span>
-                      <span className="text-[10px] sm:text-[11px] font-mono text-[var(--ink-muted)] tabular-nums shrink-0">
+                      <span className="text-[11px] font-mono text-[var(--ink-muted)] tabular-nums shrink-0">
                         0{idx + 1}
                       </span>
                     </div>
@@ -111,6 +113,9 @@ export const AppScreensSection: React.FC = () => {
               </div>
             );
           })}
+        </div>
+        <div className="lg:hidden mt-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          Swipe to explore screens · Tap any card to zoom
         </div>
       </div>
 

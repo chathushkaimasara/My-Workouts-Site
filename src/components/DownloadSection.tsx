@@ -36,29 +36,29 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
           data-reveal
           className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]"
         >
-          <div className="py-7 md:pr-8">
-            <h3 className="font-display text-lg font-bold text-[var(--ink)]">
+          <div className="py-4 sm:py-7 md:pr-8">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ink)]">
               Local-First Storage
             </h3>
-            <p className="mt-2 text-sm text-[var(--ink-muted)] leading-[1.6]">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-[1.58]">
               Workouts, runs, body measurements, and split photos stay on-device with zero telemetry
               SDKs.
             </p>
           </div>
-          <div className="py-7 md:px-8">
-            <h3 className="font-display text-lg font-bold text-[var(--ink)]">
+          <div className="py-4 sm:py-7 md:px-8">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ink)]">
               Explicit Consent
             </h3>
-            <p className="mt-2 text-sm text-[var(--ink-muted)] leading-[1.6]">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-[1.58]">
               Health Connect sync, Gmail / Google Drive JSON backups, and map tile downloads are
               strictly opt-in.
             </p>
           </div>
-          <div className="py-7 md:pl-8">
-            <h3 className="font-display text-lg font-bold text-[var(--ink)]">
+          <div className="py-4 sm:py-7 md:pl-8">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ink)]">
               In-App Transparency
             </h3>
-            <p className="mt-2 text-sm text-[var(--ink-muted)] leading-[1.6]">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--ink-muted)] leading-[1.58]">
               Health Disclaimer, map attributions, Privacy Policy, and MIT open-source licenses live
               inside Settings.
             </p>
@@ -84,12 +84,12 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={LINKS.releasesLatest}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold ${
+                className={`w-full sm:w-auto justify-center spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-xl sm:rounded-full px-6 py-3.5 text-sm font-bold ${
                   isDark
                     ? 'bg-[#E8F54F] text-[#09090B] hover:bg-[#f2fb7a]'
                     : 'bg-[#09090B] text-white hover:bg-[#27272A]'
@@ -104,7 +104,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ isDark }) => {
                 href={LINKS.orionStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="spring-press inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-semibold border border-white/18 text-white hover:bg-white/6"
+                className="spring-press inline-flex items-center gap-1.5 rounded-xl sm:rounded-full px-4 sm:px-5 py-2.5 sm:py-3 text-xs font-semibold border border-white/18 text-white hover:bg-white/6"
               >
                 <span>Orion Store</span>
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />

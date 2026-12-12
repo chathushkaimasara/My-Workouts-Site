@@ -24,33 +24,38 @@ interface FeatureShowcaseProps {
 
 type ModuleId = 'rest' | 'running' | 'atlas' | 'health' | 'widgets';
 
-const MODULES: { id: ModuleId; title: string; summary: string }[] = [
+const MODULES: { id: ModuleId; shortLabel: string; title: string; summary: string }[] = [
   {
     id: 'rest',
+    shortLabel: 'Splits & Rest',
     title: 'Workout Splits & Synchronized Rest Alerts',
     summary:
       'Custom Push/Pull/Legs splits with drag reordering, RPE logs, and an Active Rest pill mirrored directly to an Android Live Notification.',
   },
   {
     id: 'running',
+    shortLabel: 'Running Maps',
     title: 'GPS & Indoor Running with Multi-Style Maps',
     summary:
       'Outdoor GPS or battery-friendly Indoor stopwatch mode with OpenStreetMap, OSM Humanitarian, OpenTopoMap, and Carto routes stored purely on-device.',
   },
   {
     id: 'atlas',
+    shortLabel: 'Body Atlas',
     title: 'Interactive Anatomical Body Atlas',
     summary:
       'Toggle Front/Back and Male/Female muscle diagrams, convert units across cm, in, and mm, and inspect historical measurement trends.',
   },
   {
     id: 'health',
+    shortLabel: 'Health Connect',
     title: 'Google Health Connect Telemetry',
     summary:
       'Optional two-way workout syncing plus heart rate zone curves, active calories, active minutes, and daily steps surfaced cleanly per session.',
   },
   {
     id: 'widgets',
+    shortLabel: 'Widgets & JSON',
     title: 'Jetpack Glance Widgets & Lossless JSON',
     summary:
       'Home screen widgets for Today’s Workout and Weekly Stats paired with full lossless .json export/import and opt-in Google Drive backup.',
@@ -199,12 +204,35 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
           </p>
         </div>
 
-        {/* Minimal 5/7 Architectural Index + Single Focused Instrument Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-start">
-          {/* Left: Clean Hairline Index List (zero box clutter) */}
+        {/* Mobile Horizontal Selector Pills + Desktop 5/7 Index + Interactive Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
+          {/* Mobile: Compact Scrollable Instrument Tabs pinned right above live stage */}
+          <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:-mx-8 sm:px-8 pb-1">
+            {MODULES.map((mod) => {
+              const active = activeModule === mod.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onMouseEnter={mod.id === 'atlas' ? preloadBodyAtlas : undefined}
+                  onFocus={mod.id === 'atlas' ? preloadBodyAtlas : undefined}
+                  onClick={() => setActiveModule(mod.id)}
+                  className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#E8F54F] text-[#09090B] border-[#E8F54F]'
+                      : 'bg-[#0E0E11] text-[var(--ink-muted)] border-[var(--border-hairline)] hover:text-white'
+                  }`}
+                >
+                  {mod.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop: Clean Hairline Index List (zero box clutter) */}
           <div
             data-reveal
-            className="lg:col-span-5 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]"
+            className="hidden lg:block lg:col-span-5 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]"
           >
             {MODULES.map((mod) => {
               const active = activeModule === mod.id;
@@ -255,6 +283,9 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({ isDark }) => {
             data-reveal
             className="lg:col-span-7 arch-card gradient-border-panel shadow-beautiful-md rounded-[22px] sm:rounded-[28px] p-4 sm:p-8 min-h-[340px] sm:min-h-[430px] flex flex-col justify-between"
           >
+            <p className="lg:hidden text-xs text-[var(--ink-muted)] leading-relaxed pb-3 mb-3 border-b border-[var(--border-hairline)]">
+              {MODULES.find((m) => m.id === activeModule)?.summary}
+            </p>
             {activeModule === 'rest' && (
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink-muted)]">

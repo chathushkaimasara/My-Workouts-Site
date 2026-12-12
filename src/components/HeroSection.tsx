@@ -118,31 +118,31 @@ export const HeroSection: React.FC = () => {
             logs, live rest timers, and optional Health Connect sync.
           </p>
 
-          <div data-intro className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-4">
+          <div data-intro className="mt-6 sm:mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href={LINKS.releasesLatest}
               target="_blank"
               rel="noopener noreferrer"
-              className="spring-press shadow-beautiful-sm inline-flex items-center gap-2 rounded-[6px] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F] px-5 py-3 sm:px-7 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.13em]"
+              className="spring-press shadow-beautiful-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[6px] bg-[#F5F5F7] text-[#09090B] hover:bg-[#E8F54F] px-3.5 py-3 sm:px-7 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.13em]"
             >
-              <span>Download Latest APK</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <span>Download APK</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
 
             <a
               href={LINKS.orionStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="spring-press inline-flex items-center gap-1.5 rounded-[6px] border border-white/18 text-white hover:bg-white/6 px-4 py-3 sm:px-5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]"
+              className="spring-press inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-white/18 text-white hover:bg-white/6 px-3.5 py-3 sm:px-5 sm:py-3.5 text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em]"
             >
               <span>Orion Store</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-75 shrink-0" />
             </a>
           </div>
 
           <div
             data-intro
-            className="mt-4 sm:mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] uppercase tracking-[0.12em] text-white/45 tabular-nums"
+            className="mt-4 sm:mt-6 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[10.5px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-white/50 tabular-nums"
           >
             <span>Android 8.0+</span>
             <span aria-hidden="true">·</span>
@@ -152,12 +152,12 @@ export const HeroSection: React.FC = () => {
               href="#screens"
               className="text-white/75 hover:text-white underline underline-offset-4 py-1"
             >
-              App Screens
+              Screens
             </a>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <a
               href="#download"
-              className="text-white/75 hover:text-white underline underline-offset-4 py-1"
+              className="hidden sm:inline text-white/75 hover:text-white underline underline-offset-4 py-1"
             >
               Choose ABI
             </a>
@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
         >
           <div
             data-intro
-            className="relative w-full max-w-[390px] sm:max-w-[500px] lg:max-w-[590px] lg:mr-3 xl:mr-8 h-[350px] sm:h-[500px] lg:h-[640px] overflow-hidden"
+            className="relative w-full max-w-[390px] sm:max-w-[500px] lg:max-w-[590px] lg:mr-3 xl:mr-8 h-[330px] sm:h-[500px] lg:h-[640px] overflow-hidden"
             style={{
               WebkitMaskImage:
                 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 11%, #000 74%, rgba(0,0,0,0) 98%), linear-gradient(to right, rgba(0,0,0,0) 0%, #000 16%, #000 84%, rgba(0,0,0,0) 99%)',
